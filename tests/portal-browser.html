@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Verificación local de PDFs del portal</title>
+  <h1>Verificación local: 64 o 70 PDFs reales del portal UTP</h1>
+  <p>
+    Solo desarrollo. Lee los archivos de la carpeta local test mediante el mismo
+    lector que utiliza la aplicación; no se suben a servidores externos.
+  </p>
+  <label
+    ><input id="extras" type="checkbox" /> Incluir los seis PDFs anteriores (70
+    archivos en total)</label
+  >
+  <button id="run">Verificar los PDFs</button>
+  <pre id="log" role="status">Pendiente</pre>
+  <script type="module" src="./portal-browser.ts"></script>
+</html>
