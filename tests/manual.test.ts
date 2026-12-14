@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { manualBlocks } from "../src/manual-content";
@@ -42,7 +42,14 @@ it("rechaza un README sin delimitadores y trata HTML como texto", () => {
   ).toEqual({ type: "paragraph", text: "<script>alert(1)</script>" });
 });
 it("la app ya no contiene los textos y acciones retirados", () => {
-  const app = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
+  const app = [
+    "App.tsx",
+    ...readdirSync(new URL("../src/steps", import.meta.url)).map(
+      (f) => `steps/${f}`,
+    ),
+  ]
+    .map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8"))
+    .join("\n");
   for (const text of [
     "Descargar plantilla JSON de prueba",
     "Abrir PDF oficial de referencia",

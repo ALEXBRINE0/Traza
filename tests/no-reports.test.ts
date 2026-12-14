@@ -12,7 +12,11 @@ it("la función de reportes no se exporta ni se anuncia en el manual", () => {
   ).toBe(false);
 });
 it("calendario y favoritos no incluyen formularios de reportes y Pages no los configura", () => {
-  for (const file of ["../src/App.tsx", "../src/FavoritePanel.tsx"])
+  for (const file of [
+    "../src/App.tsx",
+    "../src/FavoritePanel.tsx",
+    "../src/steps/ScheduleStep.tsx",
+  ])
     expect(readFileSync(new URL(file, import.meta.url), "utf8")).not.toContain(
       "ReportIssue",
     );

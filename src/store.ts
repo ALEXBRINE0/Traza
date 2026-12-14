@@ -2,7 +2,7 @@ import { type Result, compare } from "./engine";
 import { type Preferences } from "./model";
 let db: IDBDatabase | undefined;
 let opening: Promise<IDBDatabase> | undefined;
-// Isolate parallel tabs: a new search must never overwrite another student's session.
+// One database per tab, so a search in one tab never overwrites another tab's results.
 const databaseName = `traza-results-v1-${crypto.randomUUID()}`;
 if (typeof window !== "undefined")
   window.addEventListener("pagehide", (event) => {

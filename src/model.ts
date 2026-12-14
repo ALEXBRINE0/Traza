@@ -231,8 +231,8 @@ export function confirmReviewed(options: Option[], ids: Set<string>): Option[] {
     ids.has(o.id) && !validate(o).length ? { ...o, reviewed: true } : o,
   );
 }
-// The student confirmed that lettered subdivisions are selectable laboratories.
-// Each alternative keeps every common session and exactly one lab's full week.
+// Domain rule: lettered subdivisions (A/B/C) are alternative laboratories.
+// Each variant keeps every common session plus exactly one lab's full week.
 export function expandLaboratories(items: Option[]): Option[] {
   const expanded: Option[] = [];
   for (const input of items) {
